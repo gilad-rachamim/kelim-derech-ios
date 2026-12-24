@@ -2,7 +2,7 @@
 name: test
 on:
   push:
-    branches: [tests]
+    branches: [main, tests]
   workflow_dispatch:
 permissions:
   contents: read
