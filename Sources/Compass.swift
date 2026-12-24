@@ -26,15 +26,15 @@ enum Jerusalem {
 
 /// Location and heading, only while the compass screen is open. Nothing is stored or sent.
 final class Navigator: NSObject, ObservableObject, CLLocationManagerDelegate {
-    @Published private(set) var status: CLAuthorizationStatus
+    @Published private(set) var status = CLAuthorizationStatus.notDetermined
     @Published private(set) var here: CLLocationCoordinate2D?
     @Published private(set) var heading: Double?
 
     private let manager = CLLocationManager()
 
     override init() {
-        status = manager.authorizationStatus
         super.init()
+        status = manager.authorizationStatus
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
         manager.distanceFilter = 100
