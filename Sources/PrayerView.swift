@@ -13,7 +13,7 @@ struct PrayerView: View {
             ScrollView {
                 if let prayer = Prayer.all[nusach.rawValue] {
                     VStack(alignment: .leading, spacing: 18) {
-                        RoadSign { Text("נוסח \(nusach.title)").font(.title3.bold()) }
+                        RoadSign { Text("נוסח " + nusach.title).font(.title3.bold()) }
                         blessing(prayer)
                             .font(.system(.title2, design: .serif))
                             .lineSpacing(10)

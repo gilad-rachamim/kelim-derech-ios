@@ -22,7 +22,7 @@ extension View {
     func hebrew() -> some View {
         environment(\.layoutDirection, .rightToLeft)
             .environment(\.locale, Locale(identifier: "he_IL"))
-            .tint(Palette.sign)
+            .tint(Palette.returnInk)
     }
 }
 
